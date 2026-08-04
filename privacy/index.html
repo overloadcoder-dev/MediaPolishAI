@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      try {
+        const t = localStorage.getItem('mediapolish-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <title>Privacy Architecture | MediaPolish AI</title>
+    <meta
+      name="description"
+      content="Learn how MediaPolish AI processes selected media in browser memory, handles model downloads, advertising, storage, and exports."
+    />
+    <link rel="canonical" href="https://example.com/privacy/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Privacy Architecture | MediaPolish AI" />
+    <meta
+      property="og:description"
+      content="A clear explanation of local media processing and separate network requests."
+    />
+    <meta property="og:image" content="https://example.com/social-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="/"><span class="brand-mark">M</span><span>MediaPolish AI</span></a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/background-remover/">Background Remover</a
+          ><a href="/audio-transcriber/">Audio Transcriber</a><a href="/about/">About</a
+          ><a href="/privacy/" aria-current="page">Privacy</a>
+        </nav>
+        <button
+          class="icon-button"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch to light theme"
+        >
+          ☼
+        </button>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <section class="hero">
+        <span class="eyebrow">Privacy, explained plainly</span>
+        <h1>Your media stays in your browser</h1>
+        <p>
+          MediaPolish AI has no file upload, account, database, proxy, or remote inference service.
+        </p>
+      </section>
+      <article class="prose content-section">
+        <h2>User media processing</h2>
+        <p>
+          Selected images and audio exist only in browser memory, temporary Blob/object URLs,
+          Canvas, Web Audio buffers, and an in-browser Web Worker. Reset revokes application object
+          URLs and drops result references. Closing the page ends the session.
+        </p>
+        <h2>Model downloads and cache</h2>
+        <p>
+          After you explicitly start a tool, Transformers.js requests model configuration and ONNX
+          files from Hugging Face. The browser Cache API may retain those files for later sessions,
+          but the browser can clear or evict them. “Clear downloaded AI models” targets only known
+          MediaPolish AI model request URLs.
+        </p>
+        <h2>Normal website and advertising requests</h2>
+        <p>
+          HTML, CSS, JavaScript, icons, and other static assets make normal site requests.
+          Advertising is disabled unless a publisher configures public AdSense IDs; if enabled,
+          Google advertising hosts make network requests and region-specific consent handling may be
+          required. Advertising code must never receive files, filenames, transcript text, previews,
+          or results.
+        </p>
+        <h2>Preferences</h2>
+        <p>
+          Only theme and processing-backend preferences are stored in localStorage. Media files,
+          transcripts, and results are not stored there. No service worker is registered.
+        </p>
+        <h2>Limits of the privacy claim</h2>
+        <p>
+          This interface is not a live network scanner and cannot prove a browser implementation is
+          perfect. The project’s automated privacy test checks that its unique fixture filename,
+          bytes, and transcript marker do not appear in outgoing requests during mocked processing.
+        </p>
+        <h2>Your choices</h2>
+        <p>
+          You can cancel processing, reset the current file, release the active model, clear known
+          model caches, disable advertisements at deployment, or clear all site data in browser
+          settings.
+        </p>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-row">
+        <div>
+          <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/about/">About</a>
+        </div>
+        <span data-backend-status><span class="status-dot"></span>AI model not loaded</span
+        ><span>© 2026 MediaPolish AI</span>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

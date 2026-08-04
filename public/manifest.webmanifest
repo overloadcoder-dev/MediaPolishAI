@@ -1,0 +1,10 @@
+{
+  "name": "MediaPolish AI",
+  "short_name": "MediaPolish",
+  "description": "Private browser AI media tools",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

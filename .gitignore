@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-e2e/
+dist-real/
+coverage/
+playwright-report/
+test-results/
+.env
+*.log

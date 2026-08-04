@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      try {
+        const t = localStorage.getItem('mediapolish-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <title>Remove Image Background Locally | MediaPolish AI</title>
+    <meta
+      name="description"
+      content="Remove JPEG, PNG, and WebP backgrounds privately with local browser AI. Export transparent PNG or WebP without uploading your image."
+    />
+    <link rel="canonical" href="https://example.com/background-remover/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Private Local Background Remover" />
+    <meta
+      property="og:description"
+      content="Remove image backgrounds on your device in a modern browser."
+    />
+    <meta property="og:image" content="https://example.com/social-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "MediaPolish AI Background Remover",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Modern web browser",
+            "url": "https://example.com/background-remover/",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://example.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Background Remover",
+                "item": "https://example.com/background-remover/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="/"
+          ><span class="brand-mark" aria-hidden="true">M</span><span>MediaPolish AI</span></a
+        >
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/background-remover/" aria-current="page">Background Remover</a
+          ><a href="/audio-transcriber/">Audio Transcriber</a><a href="/about/">About</a
+          ><a href="/privacy/">Privacy</a>
+        </nav>
+        <button
+          class="icon-button"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch to light theme"
+        >
+          ☼
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero shell">
+        <span class="eyebrow">No-upload image processing</span>
+        <h1>Remove image backgrounds locally</h1>
+        <p>Create transparent product and portrait images with AI running inside your browser.</p>
+      </section>
+      <div class="shell"><div data-workspace data-initial-tool="background"></div></div>
+      <section class="content-section">
+        <div class="shell prose">
+          <h2>How browser background removal works</h2>
+          <p>
+            The ORMBG ONNX model analyzes a decoded image in a Web Worker and returns a transparent
+            result. The output keeps the pipeline result dimensions; verify them before production
+            use because model and browser behavior can vary.
+          </p>
+          <h2>Supported image formats</h2>
+          <p>
+            MediaPolish AI accepts JPEG, PNG, and still WebP up to 20 MB and 25 megapixels. It
+            checks MIME type, extension, magic bytes, and real browser decoding. SVG, TIFF, PDF,
+            HEIC, animated GIF, and files with mismatched signatures are rejected.
+          </p>
+          <h2>Why transparency needs PNG or WebP</h2>
+          <p>
+            PNG and supported WebP encoders preserve an alpha channel. JPEG does not, so JPEG export
+            is enabled only after you choose a solid background.
+          </p>
+          <h2>Refine imperfect edges locally</h2>
+          <p>
+            After processing, use the erase brush to remove leftover pixels or the restore brush to
+            recover original detail. Adjust brush size, edge softness, and zoom; undo or redo
+            strokes before exporting. The editor also supports arrow keys plus Space or Enter.
+          </p>
+          <h2>Model and browser limitations</h2>
+          <p>
+            The model downloads after explicit activation and can be evicted from browser cache.
+            Fine hair, transparent objects, shadows, and complex scenes may produce imperfect edges.
+            WebGPU is faster when initialization succeeds; otherwise the tool retries once with
+            WebAssembly.
+          </p>
+          <h2>Privacy</h2>
+          <p>
+            Your selected image remains in browser memory and local object URLs. The separate AI
+            model download, page assets, and configured advertisements can make ordinary network
+            requests. <a href="/privacy/">Read the full privacy explanation</a>.
+          </p>
+          <h2>Background remover FAQ</h2>
+          <details>
+            <summary>Is the original uploaded anywhere?</summary>
+            <p>No upload endpoint exists. The file is decoded and processed inside your browser.</p>
+          </details>
+          <details>
+            <summary>Can I export JPEG transparency?</summary>
+            <p>
+              No. JPEG has no alpha channel; select white, black, or a custom solid color first.
+            </p>
+          </details>
+          <details>
+            <summary>Why might processing be slow?</summary>
+            <p>
+              WebAssembly and mobile devices can take longer, and large images require more memory.
+            </p>
+          </details>
+          <details>
+            <summary>Can I correct an imperfect cutout?</summary>
+            <p>
+              Yes. Use erase or restore after processing, then export the edited result. Fine hair
+              may still require a dedicated desktop image editor.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-row">
+        <div>
+          <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/about/">About</a>
+        </div>
+        <span data-backend-status><span class="status-dot"></span>AI model not loaded</span
+        ><span>© 2026 MediaPolish AI</span>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <script>
+      try {
+        const t = localStorage.getItem('mediapolish-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <title>Page Not Found | MediaPolish AI</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="/"><span class="brand-mark">M</span><span>MediaPolish AI</span></a
+        ><button
+          class="icon-button"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch to light theme"
+        >
+          ☼
+        </button>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <section class="hero">
+        <span class="eyebrow">404</span>
+        <h1>That page is not here</h1>
+        <p>The address may have changed. Your file was not selected or processed.</p>
+        <div class="button-row" style="justify-content: center">
+          <a class="button primary" href="/">Return home</a
+          ><a class="button" href="/background-remover/">Open Background Remover</a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

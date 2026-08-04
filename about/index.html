@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      try {
+        const t = localStorage.getItem('mediapolish-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <title>About Local Browser AI | MediaPolish AI</title>
+    <meta
+      name="description"
+      content="About MediaPolish AI, its on-device architecture, supported browsers, and honest limitations."
+    />
+    <link rel="canonical" href="https://example.com/about/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="About MediaPolish AI" />
+    <meta
+      property="og:description"
+      content="Why these private media tools run inside your browser."
+    />
+    <meta property="og:image" content="https://example.com/social-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="/"><span class="brand-mark">M</span><span>MediaPolish AI</span></a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/background-remover/">Background Remover</a
+          ><a href="/audio-transcriber/">Audio Transcriber</a
+          ><a href="/about/" aria-current="page">About</a><a href="/privacy/">Privacy</a>
+        </nav>
+        <button
+          class="icon-button"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch to light theme"
+        >
+          ☼
+        </button>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <section class="hero">
+        <span class="eyebrow">Purpose-built for privacy</span>
+        <h1>Useful AI without a file upload</h1>
+        <p>
+          MediaPolish AI is a static website that moves media inference from a remote server into
+          the user’s browser.
+        </p>
+      </section>
+      <article class="prose content-section">
+        <h2>Why local browser AI?</h2>
+        <p>
+          Creators, students, sellers, and professionals often need a quick background mask or draft
+          transcript without creating an account or sending a file to an inference service. Modern
+          Web Workers, WebAssembly, WebGPU, Canvas, and Web Audio make that possible on capable
+          devices.
+        </p>
+        <h2>Technology</h2>
+        <p>
+          The interface uses semantic HTML, strict vanilla TypeScript, Vite, and locally compiled
+          Tailwind CSS. Transformers.js runs ONNX models inside a worker. The site has no
+          application backend, database, authentication, serverless function, upload API, or cloud
+          inference API.
+        </p>
+        <h2>Hardware support</h2>
+        <p>
+          WebGPU is treated as an optional accelerator. A secure context, exposed GPU API, and a
+          successful adapter/model initialization are required before the interface calls it active.
+          A failed WebGPU model attempt is discarded before one WebAssembly retry.
+        </p>
+        <h2>Honest limitations</h2>
+        <p>
+          Model files must download on first use and can be evicted. Browser codecs vary. Large
+          media can exceed device memory. AI output needs review. Advertisements, when configured,
+          make network requests separate from user-content processing.
+        </p>
+        <h2>Explore the tools</h2>
+        <p>
+          Try the <a href="/background-remover/">private background remover</a> or
+          <a href="/audio-transcriber/">local audio transcriber</a>, then read the
+          <a href="/privacy/">privacy architecture</a>.
+        </p>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-row">
+        <div>
+          <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/about/">About</a>
+        </div>
+        <span data-backend-status><span class="status-dot"></span>AI model not loaded</span
+        ><span>© 2026 MediaPolish AI</span>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

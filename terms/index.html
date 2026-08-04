@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      try {
+        const t = localStorage.getItem('mediapolish-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <title>Terms of Use | MediaPolish AI</title>
+    <meta
+      name="description"
+      content="Terms and responsible-use limitations for MediaPolish AI local browser media tools."
+    />
+    <link rel="canonical" href="https://example.com/terms/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="Terms of Use | MediaPolish AI" />
+    <meta
+      property="og:description"
+      content="Responsible-use terms for local browser AI media tools."
+    />
+    <meta property="og:image" content="https://example.com/social-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="/"><span class="brand-mark">M</span><span>MediaPolish AI</span></a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/background-remover/">Background Remover</a
+          ><a href="/audio-transcriber/">Audio Transcriber</a><a href="/about/">About</a
+          ><a href="/privacy/">Privacy</a>
+        </nav>
+        <button
+          class="icon-button"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch to light theme"
+        >
+          ☼
+        </button>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <section class="hero">
+        <span class="eyebrow">Use responsibly</span>
+        <h1>Terms of use</h1>
+        <p>
+          These tools assist with media editing and transcription; they do not guarantee a correct
+          or legally suitable result.
+        </p>
+      </section>
+      <article class="prose content-section">
+        <h2>Permitted use</h2>
+        <p>
+          Use MediaPolish AI only with media you own or are authorized to process. Follow applicable
+          copyright, privacy, consent, and employment rules.
+        </p>
+        <h2>No accuracy guarantee</h2>
+        <p>
+          AI output can contain missing image detail, incorrect masks, transcription errors, and
+          incorrect timestamps. Review results before publishing or relying on them. Do not use
+          unreviewed transcripts for medical, legal, emergency, safety, or other high-stakes
+          decisions.
+        </p>
+        <h2>Browser resource use</h2>
+        <p>
+          Model downloads can be large and local inference can consume significant memory, battery,
+          GPU, and CPU resources. Mobile devices and browsers without WebGPU may process slowly or
+          stop.
+        </p>
+        <h2>Availability</h2>
+        <p>
+          The site and model hosts may be unavailable. Cached models can be cleared by the browser.
+          No promise of permanent offline operation is made.
+        </p>
+        <h2>Third-party components</h2>
+        <p>
+          Transformers.js and model files are provided under their respective licenses. Advertising,
+          if configured, is subject to the publisher’s and advertising provider’s policies.
+        </p>
+      </article>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-row">
+        <div>
+          <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/about/">About</a>
+        </div>
+        <span data-backend-status><span class="status-dot"></span>AI model not loaded</span
+        ><span>© 2026 MediaPolish AI</span>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

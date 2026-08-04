@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script>
+      try {
+        const t = localStorage.getItem('mediapolish-theme');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <title>Transcribe Audio Locally in Your Browser | MediaPolish AI</title>
+    <meta
+      name="description"
+      content="Transcribe audio privately with Whisper Tiny running locally in your browser. Export editable TXT, SRT, and VTT files."
+    />
+    <link rel="canonical" href="https://example.com/audio-transcriber/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Private Browser Audio Transcriber" />
+    <meta
+      property="og:description"
+      content="Run Whisper Tiny locally and export transcripts without uploading audio."
+    />
+    <meta property="og:image" content="https://example.com/social-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "MediaPolish AI Audio Transcriber",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Modern web browser",
+            "url": "https://example.com/audio-transcriber/",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://example.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Audio Transcriber",
+                "item": "https://example.com/audio-transcriber/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-row">
+        <a class="brand" href="/"
+          ><span class="brand-mark" aria-hidden="true">M</span><span>MediaPolish AI</span></a
+        >
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/background-remover/">Background Remover</a
+          ><a href="/audio-transcriber/" aria-current="page">Audio Transcriber</a
+          ><a href="/about/">About</a><a href="/privacy/">Privacy</a>
+        </nav>
+        <button
+          class="icon-button"
+          type="button"
+          data-theme-toggle
+          aria-label="Switch to light theme"
+        >
+          ☼
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero shell">
+        <span class="eyebrow">No-upload speech recognition</span>
+        <h1>Transcribe audio locally</h1>
+        <p>
+          Turn lectures, voice notes, and recordings into editable text with Whisper Tiny in your
+          browser.
+        </p>
+      </section>
+      <div class="shell"><div data-workspace data-initial-tool="audio"></div></div>
+      <section class="content-section">
+        <div class="shell prose">
+          <h2>How local speech recognition works</h2>
+          <p>
+            Your browser decodes audio, converts it to mono 16 kHz samples, and transfers that
+            buffer to a Web Worker. Whisper Tiny processes 30-second chunks with a 5-second stride;
+            results return as text and optional timestamp chunks.
+          </p>
+          <h2>Supported audio varies by browser</h2>
+          <p>
+            The picker accepts WAV, MP3, M4A/AAC, OGG, WebM audio, and FLAC candidates up to 50 MB
+            and 20 minutes. The browser must actually decode the codec. An extension alone does not
+            prove support.
+          </p>
+          <h2>Accuracy and long-recording limits</h2>
+          <p>
+            Whisper Tiny favors speed and memory efficiency over maximum accuracy. Noise,
+            overlapping speakers, accents, names, and specialist terms can cause errors. Files over
+            10 minutes receive a performance warning, and low-memory devices may still fail below
+            the product limits.
+          </p>
+          <h2>Transcript exports</h2>
+          <p>
+            Play the original audio while the matching timestamp segment is highlighted. You can
+            change playback speed, seek to a segment, edit its text, or split and merge cues. TXT
+            contains the edited transcript; SRT and WebVTT preserve the edited ordered timestamp
+            cues when the model returns them.
+          </p>
+          <h2>Privacy</h2>
+          <p>
+            Audio samples and transcript text remain in memory and are never placed in localStorage.
+            Model files download separately and may remain in browser cache.
+            <a href="/privacy/">Read the full privacy explanation</a>.
+          </p>
+          <h2>Audio transcriber FAQ</h2>
+          <details>
+            <summary>Does MediaPolish AI record my microphone?</summary>
+            <p>No. Live recording is not included and microphone permission is not requested.</p>
+          </details>
+          <details>
+            <summary>Are transcripts safe for legal or medical decisions?</summary>
+            <p>No. Always review important transcripts against the original recording.</p>
+          </details>
+          <details>
+            <summary>Why are subtitle downloads disabled?</summary>
+            <p>
+              SRT and VTT require timestamp chunks. Enable timestamps before transcription and use a
+              model/browser combination that returns them.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="shell footer-row">
+        <div>
+          <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/about/">About</a>
+        </div>
+        <span data-backend-status><span class="status-dot"></span>AI model not loaded</span
+        ><span>© 2026 MediaPolish AI</span>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
